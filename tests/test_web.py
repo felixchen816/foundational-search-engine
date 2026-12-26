@@ -7,7 +7,8 @@ def test_render_search_page_shows_form() -> None:
     html = render_search_page()
 
     assert "Foundational Search Engine" in html
-    assert 'placeholder="Search local documents"' in html
+    assert 'placeholder="Search the example documents"' in html
+    assert "Expand synonyms" in html
     assert 'name="data"' in html
 
 
@@ -32,7 +33,7 @@ def test_search_request_reports_no_results() -> None:
     html, status = search_request("zzzzzz", data_directory="data/example_corpus")
 
     assert status == 200
-    assert "No results" in html
+    assert "No matches. Try a shorter query or expand synonyms." in html
 
 
 def test_search_request_escapes_query_and_result_html(tmp_path) -> None:

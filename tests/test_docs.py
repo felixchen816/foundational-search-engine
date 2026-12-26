@@ -11,17 +11,22 @@ def read_text(relative_path: str) -> str:
 def test_readme_describes_only_current_scope() -> None:
     readme = read_text("README.md")
 
-    assert "Bare-bones Python package scaffold" in readme
-    assert "Local `.txt` document loader" in readme
-    assert "Inverted index for exact keyword lookup" in readme
-    assert "Minimal keyword search" in readme
-    assert "Transparent ranking" in readme
-    assert "Example corpus" in readme
-    assert "Judged-query evaluation" in readme
-    assert "Standard-library web UI" in readme
-    assert "Lightweight semantic query expansion" in readme
-    assert "not a completed feature" in readme.replace("\n", " ")
-    assert "Status" in readme
+    guide = read_text("GUIDE.md")
+    assert "GUIDE.md#status" in readme
+    assert "four labeled queries" in readme
+    assert "foundational-search find --mode semantic" in readme
+    assert "foundational-evaluate" in readme
+    assert "Bare-bones Python package scaffold" not in readme
+    assert "Local `.txt` document loader" in guide
+    assert "Inverted index for exact keyword lookup" in guide
+    assert "Keyword search" in guide
+    assert "Transparent ranking" in guide
+    assert "Example corpus" in guide
+    assert "Judged-query evaluation" in guide
+    assert "Standard-library web UI" in guide
+    assert "Optional expansion using a small synonym dictionary" in guide
+    assert "Planned:\n\n- Larger corpus support" in guide
+    assert "## Status" in guide
 
 
 def test_changelog_has_no_old_progress_ledger() -> None:

@@ -45,10 +45,10 @@ def render_search_page(
         "<body>",
         "<h1>Foundational Search Engine</h1>",
         '<form action="/search" method="get">',
-        '<input name="q" value="{}" placeholder="Search local documents" autofocus>'.format(safe_query),
+        '<input name="q" value="{}" placeholder="Search the example documents" autofocus>'.format(safe_query),
         '<input name="data" value="{}" aria-label="Data directory">'.format(safe_data),
         '<label><input type="radio" name="mode" value="keyword" {}> Keyword</label>'.format(keyword_checked),
-        '<label><input type="radio" name="mode" value="semantic" {}> Semantic</label>'.format(semantic_checked),
+        '<label><input type="radio" name="mode" value="semantic" {}> Expand synonyms</label>'.format(semantic_checked),
         "<button type=\"submit\">Search</button>",
         "</form>",
     ]
@@ -69,7 +69,7 @@ def render_search_page(
                 )
             body.append("</ol>")
         elif query:
-            body.append("<p>No results</p>")
+            body.append("<p>No matches. Try a shorter query or expand synonyms.</p>")
 
     body.extend(["</body>", "</html>"])
     return "\n".join(body)
